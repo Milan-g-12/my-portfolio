@@ -288,3 +288,293 @@ body{
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My enddless webproject</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="icon" href="Assets/favicon.png" type="image/png">
+
+<!--Montserrat-->
+<!--Ubuntu-->
+
+<style>
+    *{
+    margin: 0;
+    box-sizing: border-box;
+}
+:root {
+    /* Backgrounds */
+    --mainbackground: #3A484E;
+    --surface: #FFFFFF;
+
+    /* Text */
+    --primary-text: #E8E9E7;
+    --secondary-text: #B8BCBA;
+    --light-text: #F5F5F2;
+
+    /* Details */
+    --borders: #D1DEE5;
+    --accent: #8FA695;
+}
+body{
+    min-height: 200vh;
+    margin: 0;
+    background-color: var(--mainbackground);
+}
+.header{
+    width: 100%;
+    height:60px;
+        background: rgba(58, 72, 78, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(209, 222, 229, 0.25);
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+
+    transition: all 0.3s ease;
+    #back-btn{
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--borders);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        position: absolute;
+        top:10px;
+        left:20px;
+        transition: 0.1s;
+    }
+    #back-btn:hover{
+        transform: scale(1.1);
+        cursor: pointer;
+    }
+    .title{
+        width: fit-content;
+        position: absolute;
+        left:50%;
+        transform: translateX(-50%);
+        top:20%;
+        color: var(--primary-text);
+        h2{
+            font-family: Montserrat;
+            margin: 0;
+        }
+    }
+}
+.main1{
+    #head-img{
+        width: 30%;
+        position: absolute;
+        left:50%;
+        transform: translateX(-50%);
+        top:10%;
+    }   
+    .uitleg{
+        width: 50%;
+        position: relative;
+        left:15%;
+        top:70vh;
+        p{
+            font-size: clamp(16px, 2.5vw, 20px);
+            line-height: 1.5;
+            color: var(--secondary-text);
+        }
+    }
+    .tools{
+        position: relative;
+        width: 50%;
+        left:20%;
+        top:85vh;
+        height: 40vh;
+        background-color: var(--surface);
+        padding:clamp(15px, 25px, 30px);
+        display: flex;
+        gap:20px;
+        flex-direction: column;
+        #title{
+            font-family: Ubuntu;
+            font-size: clamp(18px, 1.5vw, 22px);
+            position: absolute;
+            left:50%;
+            transform: translateX(-50%);
+            color: black;
+        }
+        .item{
+            position: relative;
+            top:25%;
+            display: flex;
+            align-items: center;
+            gap:12px;           
+        }
+    }
+    #upbtn{
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 1px solid var(--borders);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: flex;
+        justify-content: center;
+        font-size:30px;
+        position: absolute;
+        bottom: -95%;
+        right: 4.5%;
+        transition: 0.1s;
+        &:hover{
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+    }
+}
+.footer1{
+    position: absolute;
+    bottom: -98%;
+    left:2%;
+    b{
+        font-size: 20px;
+        margin-right: 8px;
+    }
+    p{
+        font-size:15px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .header{
+        height: 80px;
+        #back-btn{
+            left:0px;
+        }
+        .title{
+            width: fit-content;
+            position: absolute;
+            left:50%;
+            transform: translateX(-50%);
+            h2{
+                font-size: 15px;
+            }
+        }
+    }
+    .main1{
+        #head-img{
+            width: 80%;
+        }
+        .uitleg{
+            top:350px;
+            width: 80%;
+            left:10%;
+        }
+        .tools{
+            top:500px;
+            width: 80%;
+            left:10%;
+        }
+    }
+}
+@media screen and (min-width:601px) and (max-width:1024px) {
+    .header{
+        .title{
+            left:50%;
+            transform: translateX(-50%);
+        }
+    }
+    .main1{
+        #head-img{
+            width: 80%;
+        }
+        .uitleg{
+            width: 80%;
+            left:10%;
+        }
+        .tools{
+            width: 80%;
+            left:10%;
+        }
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <button type="button" id="back-btn">↩</button>
+        <div class="title">
+        <h2>My endless webproject</h2>
+        </div>
+    </div>
+    <main class="main1">
+        <img id="head-img" src="Assets/project1.jpeg" alt="imgmmg">
+        <div class="uitleg">
+            <p>I always wanted to code a website but I never knew what kind of website,</p>
+            <p>so I asked my teacher about it and he said “you can build your own portfolio site”,</p>
+            <p>I immediately started, and thats the begin of a project that never ends.</p>
+            <p>Because I am a human  and humans change by the time, I’ll keep the site updated</p>
+            <p> I’ll keep photos updated, my current projects, the things that tell something about me,</p>
+            <p>It’s my hobby to build creative projects so I design every item on this site all by myself and also code everything by myself,</p>
+            <p>from the html to css and the javascript everything is code by me.</p>
+        </div>
+        <div class="tools">
+            <h2 id="title">Tools I use</h2>
+            <div class="item">
+                <i data-lucide="languages"></i>
+                <span><b>languages: </b>HTML, CSS, JavaScript.</span>
+            </div>
+            <div class="item">
+                <i data-lucide="swatch-book"></i>
+                <span><b>Icons: </b>Lucide-Icons.</span>
+            </div>
+            <div class="item">
+                <i data-lucide="bot"></i>
+                <span><b>AI: </b>ChatGPT, Gemini.</span>
+            </div>
+            <div class="item">
+                <i data-lucide="monitor"></i>
+                <span><b>Programs: </b>VS-Code, Canva, PhotoRoom, Emojidb.</span>
+            </div>
+        </div>
+        <button type="button" id="upbtn">⬆</button>
+    </main1>
+    <footer class="footer1">
+        <p><b>©</b>all rights reserved</p>
+    </footer>
+
+
+
+       <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>   
+    <script>
+        const backbtn = document.getElementById("back-btn");
+        backbtn.addEventListener("click", function() {
+            window.history.back();
+        });
+
+        const topbtn = document.getElementById("upbtn");
+        topbtn.addEventListener("click", function() {
+            window.scroll({
+                top:0,
+                behavior:"smooth"
+            });
+        });
+    </script>
+</body>
+</html>
