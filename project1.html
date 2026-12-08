@@ -16,211 +16,242 @@
 <!--Ubuntu-->
 
 <style>
-    *{
+
+* {
     margin: 0;
     box-sizing: border-box;
 }
+
 :root {
-    /* Backgrounds */
     --mainbackground: #3A484E;
     --surface: #FFFFFF;
 
-    /* Text */
     --primary-text: #E8E9E7;
     --secondary-text: #B8BCBA;
     --light-text: #F5F5F2;
 
-    /* Details */
     --borders: #D1DEE5;
     --accent: #8FA695;
 }
-body{
-    min-height: 200vh;
-    margin: 0;
+
+body {
+    min-height: 100vh;
     background-color: var(--mainbackground);
+    font-family: Ubuntu, sans-serif;
 }
-.header{
+
+/* HEADER */
+
+.header {
+    position: relative;
     width: 100%;
-    height:60px;
-        background: rgba(58, 72, 78, 0.85);
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(58, 72, 78, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 
     border-bottom: 1px solid rgba(209, 222, 229, 0.25);
-
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 
-    transition: all 0.3s ease;
-    #back-btn{
-        border: none;
+    #back-btn {
+        position: absolute;
+        left: 20px;
+
         width: 40px;
         height: 40px;
-        border-radius: 50%;
+
         border: 1px solid var(--borders);
         border-radius: 50%;
+
         background: rgba(255, 255, 255, 0.65);
         backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+
         display: flex;
         align-items: center;
         justify-content: center;
+
         font-size: 20px;
-        position: absolute;
-        top:10px;
-        left:20px;
-        transition: 0.1s;
+        transition: 0.2s;
     }
-    #back-btn:hover{
+
+    #back-btn:hover {
         transform: scale(1.1);
         cursor: pointer;
     }
-    .title{
-        width: fit-content;
-        position: absolute;
-        left:50%;
-        transform: translateX(-50%);
-        top:20%;
+
+    .title {
         color: var(--primary-text);
-        h2{
-            font-family: Montserrat;
-            margin: 0;
+
+        h2 {
+            font-family: Montserrat, sans-serif;
+            font-size: 22px;
         }
     }
 }
-.main1{
-    #head-img{
-        width: 30%;
-        position: absolute;
-        left:50%;
-        transform: translateX(-50%);
-        top:10%;
-    }   
-    .uitleg{
-        width: 50%;
-        position: relative;
-        left:15%;
-        top:70vh;
-        p{
+
+/* MAIN CONTENT */
+
+.main1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+
+    padding: 40px 20px;
+
+    #head-img {
+        display: block;
+        width: clamp(240px, 40vw, 500px);
+        height: auto;
+    }
+
+    .uitleg {
+        width: 80%;
+        max-width: 900px;
+
+        p {
             font-size: clamp(16px, 2.5vw, 20px);
-            line-height: 1.5;
+            line-height: 1.6;
             color: var(--secondary-text);
+            margin-bottom: 8px;
         }
     }
-    .tools{
+
+    .tools {
         position: relative;
-        width: 50%;
-        left:20%;
-        top:85vh;
-        height: 40vh;
+        width: 70%;
+        max-width: 820px;
+        min-height: 300px;
+
         background-color: var(--surface);
-        padding:clamp(15px, 25px, 30px);
+        padding: 35px;
+
         display: flex;
-        gap:20px;
         flex-direction: column;
-        #title{
-            font-family: Ubuntu;
+        gap: 25px;
+
+        #title {
+            font-family: Ubuntu, sans-serif;
             font-size: clamp(18px, 1.5vw, 22px);
-            position: absolute;
-            left:50%;
-            transform: translateX(-50%);
+            text-align: center;
             color: black;
         }
-        .item{
-            position: relative;
-            top:25%;
+
+        .item {
             display: flex;
             align-items: center;
-            gap:12px;           
+            gap: 12px;
         }
     }
-    #upbtn{
-        border: none;
+
+    #upbtn {
+        position: fixed;
+        bottom: 25px;
+        right: 4.5%;
+
         width: 50px;
         height: 50px;
-        border-radius: 50%;
+
         border: 1px solid var(--borders);
         border-radius: 50%;
+
         background: rgba(255, 255, 255, 0.65);
         backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+
         display: flex;
+        align-items: center;
         justify-content: center;
-        font-size:30px;
-        position: absolute;
-        bottom: -95%;
-        right: 4.5%;
-        transition: 0.1s;
-        &:hover{
-            transform: scale(1.1);
-            cursor: pointer;
-        }
+
+        font-size: 30px;
+        transition: 0.2s;
+    }
+
+    #upbtn:hover {
+        transform: scale(1.1);
+        cursor: pointer;
     }
 }
-.footer1{
-    position: absolute;
-    bottom: -98%;
-    left:2%;
-    b{
+
+/* FOOTER */
+
+.footer1 {
+    padding: 25px 2%;
+    color: var(--secondary-text);
+
+    b {
         font-size: 20px;
         margin-right: 8px;
     }
-    p{
-        font-size:15px;
+
+    p {
+        font-size: 15px;
     }
 }
+
+/* PHONE */
+
 @media screen and (max-width: 600px) {
-    .header{
-        height: 80px;
-        #back-btn{
-            left:0px;
+
+    .header {
+        height: 70px;
+
+        #back-btn {
+            left: 10px;
+            width: 35px;
+            height: 35px;
         }
-        .title{
-            width: fit-content;
-            position: absolute;
-            left:50%;
-            transform: translateX(-50%);
-            h2{
+
+        .title {
+            h2 {
                 font-size: 15px;
             }
         }
     }
-    .main1{
-        #head-img{
-            width: 80%;
+
+    .main1 {
+        gap: 40px;
+
+        #head-img {
+            width: 90%;
         }
-        .uitleg{
-            top:350px;
-            width: 80%;
-            left:10%;
+
+        .uitleg {
+            width: 90%;
         }
-        .tools{
-            top:500px;
-            width: 80%;
-            left:10%;
-        }
-    }
-}
-@media screen and (min-width:601px) and (max-width:1024px) {
-    .header{
-        .title{
-            left:50%;
-            transform: translateX(-50%);
-        }
-    }
-    .main1{
-        #head-img{
-            width: 80%;
-        }
-        .uitleg{
-            width: 80%;
-            left:10%;
-        }
-        .tools{
-            width: 80%;
-            left:10%;
+
+        .tools {
+            width: 95%;
+            min-height: auto;
+            padding: 25px 18px;
+            gap: 25px;
         }
     }
 }
+
+/* TABLET */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .main1 {
+        #head-img {
+            width: 65%;
+        }
+
+        .uitleg {
+            width: 85%;
+        }
+
+        .tools {
+            width: 85%;
+        }
+    }
+}
+
 </style>
 </head>
 <body>
@@ -388,7 +419,7 @@ body{
     .uitleg{
         width: 50%;
         position: relative;
-        left:15%;
+        left:0;
         top:70vh;
         p{
             font-size: clamp(16px, 2.5vw, 20px);
@@ -399,7 +430,7 @@ body{
     .tools{
         position: relative;
         width: 50%;
-        left:20%;
+        left:0;
         top:85vh;
         height: 40vh;
         background-color: var(--surface);
@@ -514,67 +545,4 @@ body{
 </style>
 </head>
 <body>
-    <div class="header">
-        <button type="button" id="back-btn">↩</button>
-        <div class="title">
-        <h2>My endless webproject</h2>
-        </div>
-    </div>
-    <main class="main1">
-        <img id="head-img" src="Assets/project1.jpeg" alt="imgmmg">
-        <div class="uitleg">
-            <p>I always wanted to code a website but I never knew what kind of website,</p>
-            <p>so I asked my teacher about it and he said “you can build your own portfolio site”,</p>
-            <p>I immediately started, and thats the begin of a project that never ends.</p>
-            <p>Because I am a human  and humans change by the time, I’ll keep the site updated</p>
-            <p> I’ll keep photos updated, my current projects, the things that tell something about me,</p>
-            <p>It’s my hobby to build creative projects so I design every item on this site all by myself and also code everything by myself,</p>
-            <p>from the html to css and the javascript everything is code by me.</p>
-        </div>
-        <div class="tools">
-            <h2 id="title">Tools I use</h2>
-            <div class="item">
-                <i data-lucide="languages"></i>
-                <span><b>languages: </b>HTML, CSS, JavaScript.</span>
-            </div>
-            <div class="item">
-                <i data-lucide="swatch-book"></i>
-                <span><b>Icons: </b>Lucide-Icons.</span>
-            </div>
-            <div class="item">
-                <i data-lucide="bot"></i>
-                <span><b>AI: </b>ChatGPT, Gemini.</span>
-            </div>
-            <div class="item">
-                <i data-lucide="monitor"></i>
-                <span><b>Programs: </b>VS-Code, Canva, PhotoRoom, Emojidb.</span>
-            </div>
-        </div>
-        <button type="button" id="upbtn">⬆</button>
-    </main1>
-    <footer class="footer1">
-        <p><b>©</b>all rights reserved</p>
-    </footer>
-
-
-
-       <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        lucide.createIcons();
-    </script>   
-    <script>
-        const backbtn = document.getElementById("back-btn");
-        backbtn.addEventListener("click", function() {
-            window.history.back();
-        });
-
-        const topbtn = document.getElementById("upbtn");
-        topbtn.addEventListener("click", function() {
-            window.scroll({
-                top:0,
-                behavior:"smooth"
-            });
-        });
-    </script>
 </body>
-</html>
