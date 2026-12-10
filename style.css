@@ -514,7 +514,7 @@ nav {
 
 .gallery {
     position: relative;
-    min-height: 105vh;
+    min-height: 80vh;
     padding-bottom: 120px;
     transition: min-height 0.4s ease;
 
@@ -593,7 +593,7 @@ nav {
 
 /* Expanded gallery */
 .gallery.expanded {
-    min-height: 260vh;
+    min-height: 180vh;
 }
 
 .hobbies{
